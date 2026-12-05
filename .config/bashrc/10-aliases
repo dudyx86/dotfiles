@@ -53,6 +53,12 @@ alias gcheck="git checkout"
 alias gcredential="git config credential.helper store"
 
 # -----------------------------------------------------
+# Java / Spring Boot
+# -----------------------------------------------------
+alias sbr='./mvnw spring-boot:run'
+alias sbrd='./mvnw spring-boot:run -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"'
+
+# -----------------------------------------------------
 # Scripts
 # -----------------------------------------------------
 alias ascii='~/.config/dotfiles-settings/scripts/dot-ascii-header'
