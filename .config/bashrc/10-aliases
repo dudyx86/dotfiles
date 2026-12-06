@@ -27,7 +27,7 @@ alias clock='tty-clock'
 alias system='~/.config/dotfiles-settings/settings/systemmonitor'
 alias quick='~/.config/dotfiles-settings/bin/dot-quicklinks'
 alias wallpaper='~/.config/dotfiles-settings/bin/dot-wallpaper'
-alias settings='dotfiles-settings-app com.dotfiles.dotfiles'
+alias settings='dotfiles-settings-app dotfiles'
 
 # -----------------------------------------------------
 # App Apps

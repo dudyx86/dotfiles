@@ -18,3 +18,6 @@
 # Runtime toggles & cache
 .config/dotfiles-settings/settings/waybar-disabled
 .cache/
+
+# Generated Lua palette (matugen)
+.config/hypr/colors.lua

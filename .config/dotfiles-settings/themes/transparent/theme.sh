@@ -20,7 +20,7 @@ echo 'rofi' > $HOME/.config/dotfiles-settings/settings/launcher
 echo 'glass' > $HOME/.config/dotfiles-settings/settings/walker-theme
 
 # Set Window Border
-echo 'source = ~/.config/hypr/conf/windows/transparent.conf' > $HOME/.config/hypr/conf/window.conf
+printf 'local name = "transparent.lua"\nload_variant(name,"windows")\n' > $HOME/.config/hypr/conf/window.lua
 
 # Set rofi
 echo '* { border-width: 1px; }' > $HOME/.config/dotfiles-settings/settings/rofi-border.rasi

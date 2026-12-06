@@ -98,7 +98,7 @@ FloatingWindow {
                 AppMenuItem { 
                     text: qsTr("Keyboard");
                     onClicked: {
-                        Quickshell.execDetached(["gnome-text-editor", Quickshell.env("HOME") + "/.config/hypr/conf/keyboard.conf"])
+                        Quickshell.execDetached(["gnome-text-editor", Quickshell.env("HOME") + "/.config/hypr/input.lua"])
                     }
                 }
                 AppMenuItem { 

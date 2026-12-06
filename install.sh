@@ -51,6 +51,18 @@ ln -sf "$DOTFILES_DIR/.config/wlogout" "$HOME/.config/wlogout"
 ln -sf "$DOTFILES_DIR/.config/xsettingsd" "$HOME/.config/xsettingsd"
 ln -sf "$DOTFILES_DIR/.config/zshrc" "$HOME/.config/zshrc"
 
+echo ":: Installing Dotfiles Settings app..."
+SETTINGS_APP="$DOTFILES_DIR/apps/dotfiles-settings-app"
+mkdir -p "$HOME/.local/share/dotfiles-settings-app"
+rm -rf "$HOME/.local/share/dotfiles-settings-app/quickshell"
+cp -a "$SETTINGS_APP/quickshell" "$HOME/.local/share/dotfiles-settings-app/"
+cp -a "$SETTINGS_APP/utils.sh" "$HOME/.local/share/dotfiles-settings-app/"
+if [ ! -f "$HOME/.local/share/dotfiles-settings-app/colors/colors.json" ]; then
+  mkdir -p "$HOME/.local/share/dotfiles-settings-app/colors"
+  cp "$SETTINGS_APP/colors/colors.json" "$HOME/.local/share/dotfiles-settings-app/colors/"
+fi
+install -Dm755 "$SETTINGS_APP/dotfiles-settings-app" "$HOME/.local/bin/dotfiles-settings-app"
+
 echo ":: Enabling services..."
 sudo systemctl enable sddm
 sudo systemctl enable NetworkManager

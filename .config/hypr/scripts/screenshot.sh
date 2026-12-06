@@ -17,10 +17,18 @@
 prompt='Screenshot'
 mesg="DIR: ~/Screenshots"
 
-SAVE_DIR=$(cat ~/.config/dotfiles-settings/settings/screenshot-folder)
-SAVE_FILENAME=$(cat ~/.config/dotfiles-settings/settings/screenshot-filename)
+# Defaults if the settings files are missing
+SAVE_DIR=$(cat ~/.config/dotfiles-settings/settings/screenshot-folder 2>/dev/null || echo "$HOME/Pictures")
+SAVE_FILENAME=$(cat ~/.config/dotfiles-settings/settings/screenshot-filename 2>/dev/null || echo "screenshot_$(date +%d%m%Y_%H%M%S).jpg")
 eval screenshot_folder="$SAVE_DIR"
 eval NAME="$SAVE_FILENAME"
+
+# Image format is inferred from the filename extension
+image_format="png"
+case "${NAME##*.}" in
+    jpg|jpeg) image_format="jpeg" ;;
+    ppm)      image_format="ppm" ;;
+esac
 
 # Notifications
 source "$HOME/.config/dotfiles-settings/scripts/dot-notification-handler"
@@ -39,7 +47,7 @@ export GRIMBLAST_EDITOR="$(cat ~/.config/dotfiles-settings/settings/screenshot-e
 # Quick instant mode: full screen
 take_instant_full() {
     # --- Clipboard (default) ---
-    grim - | wl-copy && notify_user \
+    grim -t png - | wl-copy --type image/png && notify_user \
         --a "${APP_NAME}" \
         --i "${NOTIFICATION_ICON}" \
         --s "Screenshot copied to clipboard" \
@@ -47,7 +55,7 @@ take_instant_full() {
         --t 1000
 
     # --- Save to file instead: uncomment below, comment the clipboard block above ---
-    # grim "$NAME" && notify_user \
+    # grim -t "$image_format" "$NAME" && notify_user \
     #     --a "${APP_NAME}" \
     #     --i "${NOTIFICATION_ICON}" \
     #     --s "Screenshot saved" \
@@ -76,7 +84,7 @@ take_instant_area() {
     trap - EXIT
 
     # --- Clipboard (default) ---
-    grim -g "$region" - | wl-copy && notify_user \
+    grim -g "$region" -t png - | wl-copy --type image/png && notify_user \
         --a "${APP_NAME}" \
         --i "${NOTIFICATION_ICON}" \
         --s "Screenshot copied to clipboard" \
@@ -84,7 +92,7 @@ take_instant_area() {
         --t 1000
 
     # --- Save to file instead: uncomment below, comment the clipboard block above ---
-    # grim -g "$region" "$NAME" && notify_user \
+    # grim -g "$region" -t "$image_format" "$NAME" && notify_user \
     #     --a "${APP_NAME}" \
     #     --i "${NOTIFICATION_ICON}" \
     #     --s "Screenshot saved" \

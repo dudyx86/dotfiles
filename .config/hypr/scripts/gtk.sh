@@ -42,7 +42,11 @@ gsettings set "$gnome_schema" font-name "$font_name"
 gsettings set "$gnome_schema" color-scheme "$prefer_dark_theme_value"
 
 # Update cursor for Hyprland
-if [ -f ~/.config/hypr/conf/cursor.conf ]; then
-    echo "exec-once = hyprctl setcursor $cursor_theme $cursor_size" >~/.config/hypr/conf/cursor.conf
-    hyprctl setcursor $cursor_theme $cursor_size
+if [ -f ~/.config/hypr/conf/cursor.lua ]; then
+    cat >~/.config/hypr/conf/cursor.lua <<EOF
+hl.on("hyprland.start", function()
+    hl.exec_cmd("hyprctl setcursor $cursor_theme $cursor_size")
+end)
+EOF
+    hyprctl setcursor "$cursor_theme" "$cursor_size"
 fi
