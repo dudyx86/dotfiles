@@ -10,7 +10,6 @@ require("functions")
 
 -- MONITORS
 require("monitors")
-require("conf.monitor")
 
 -- CURSOR
 require("conf.cursor")

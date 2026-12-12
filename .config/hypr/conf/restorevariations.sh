@@ -39,10 +39,6 @@ if gum confirm "Do you want to restore all variations to the default values?"; t
     restore_variant window default windows
     echo "Hyprland window.lua restored!"
 
-    restore_variant monitor default monitors
-    echo "Hyprland monitor.lua restored!"
-
-    echo
     echo ":: Restore done!"
 else
     echo ":: Restore canceled!"

@@ -121,14 +121,7 @@
         "mode": "replace",
         "match": "border-width: .*px",
         "default": "2",
-        "options": [
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5"
-        ]
+        "options": ["0", "1", "2", "3", "4", "5"]
       },
       {
         "name": "Rofi Font",
@@ -222,9 +215,7 @@
         "type": "choose",
         "mode": "overwrite",
         "default": "quickshell",
-        "options": [
-          "quickshell"
-        ]
+        "options": ["quickshell"]
       },
       {
         "name": "Default Terminal",
@@ -353,18 +344,6 @@
         "filetypes": ".lua"
       },
       {
-        "name": "Monitor Variants",
-        "id": "variant_monitor",
-        "instructions": "Choose your preferred monitor variant:",
-        "file": "~/.config/hypr/conf/monitor.lua",
-        "type": "files",
-        "folder": "~/.config/hypr/conf/monitors",
-        "mode": "replace",
-        "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
-      },
-      {
         "name": "Environment Variants",
         "id": "variant_environment",
         "instructions": "Choose your preferred environmant variant:",
@@ -396,9 +375,7 @@
         "type": "choose",
         "mode": "overwrite",
         "default": "rofi",
-        "options": [
-          "rofi"
-        ]
+        "options": ["rofi"]
       }
     ]
   }
