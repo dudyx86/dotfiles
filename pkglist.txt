@@ -1,5 +1,6 @@
 awww
 blueman
+bluez-utils
 breeze
 brightnessctl
 btop
@@ -23,7 +24,6 @@ htop
 hypridle
 hyprland
 hyprlock
-hyprpaper
 hyprpicker
 hyprshutdown
 hyprsunset
@@ -46,6 +46,9 @@ nwg-look
 otf-font-awesome
 pacman-contrib
 pavucontrol
+pipewire
+pipewire-audio
+pipewire-pulse
 playerctl
 polkit-gnome
 power-profiles-daemon
@@ -61,6 +64,7 @@ qt6-wayland
 quickshell
 rofi
 rsync
+sddm
 slurp
 swaync
 swayosd
@@ -78,6 +82,7 @@ vim
 vlc
 waybar
 wget
+wireplumber
 wl-clipboard
 xclip
 xdg-desktop-portal-gtk
