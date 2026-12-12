@@ -608,10 +608,6 @@ PanelWindow {
                                 padding: 8
                                 
                                 background: Rectangle { color: Theme.background; border.color: Theme.primary; border.width: 1; radius: 8 }
-                                AppMenuItem { text: "Select Waybar Theme"; onClicked: {
-                                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/waybar/themeswitcher.sh"])
-                                    }
-                                }
                                 AppMenuItem { text: "Edit Quicklinks"; onClicked: {
                                         root.isOpen = false
                                         Quickshell.execDetached(["gnome-text-editor", Quickshell.env("HOME") + "/.config/dotfiles-settings/settings/waybar-quicklinks.json"])
@@ -770,13 +766,6 @@ PanelWindow {
                         Layout.fillWidth: true
                         Text { text: "Theme"; color: Theme.on_background; font.family: Theme.fontFamily; font.pixelSize: 16 }
                         Item { Layout.fillWidth: true }
-                        ActionIcon { 
-                            iconTxt: ""
-                            onClicked: {
-                                root.isOpen = false
-                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles-settings/themes/themes.sh"])
-                            }
-                        }
                         SettingsWheel {
                             onClicked: themeMenu.open()
                             Menu {
