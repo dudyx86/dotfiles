@@ -344,18 +344,6 @@
         "filetypes": ".lua"
       },
       {
-        "name": "Environment Variants",
-        "id": "variant_environment",
-        "instructions": "Choose your preferred environmant variant:",
-        "file": "~/.config/hypr/conf/environment.lua",
-        "type": "files",
-        "folder": "~/.config/hypr/conf/environments",
-        "mode": "replace",
-        "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
-      },
-      {
         "name": "Windowrule Variants",
         "id": "variant_windowrule",
         "instructions": "Choose your preferred windowrule variant:",

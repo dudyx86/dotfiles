@@ -24,9 +24,6 @@ if gum confirm "Do you want to restore all variations to the default values?"; t
     restore_variant keybinding default keybindings
     echo "Hyprland keybinding.lua restored!"
 
-    restore_variant environment default environments
-    echo "Hyprland environment.lua restored!"
-
     restore_variant windowrule default windowrules
     echo "Hyprland windowrule.lua restored!"
 

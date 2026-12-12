@@ -11,4 +11,7 @@ hl.config({
         allow_session_lock_restore = true,
         disable_autoreload = true,
     },
+    xwayland = {
+        force_zero_scaling = true,
+    },
 })

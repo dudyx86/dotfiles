@@ -36,9 +36,6 @@ require("conf.keybinding")
 require("conf.windowrule")
 require("conf.animation")
 
--- APP CONFIGURATION
-require("conf.dot")
-
 -- CUSTOM
 -- Loaded last so custom.lua can override everything above.
 local f = io.open(os.getenv("HOME") .. "/.config/hypr/custom.lua", "r")
