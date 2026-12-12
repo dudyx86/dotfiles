@@ -223,8 +223,7 @@
         "mode": "overwrite",
         "default": "quickshell",
         "options": [
-          "quickshell",
-          "waypaper"
+          "quickshell"
         ]
       },
       {
@@ -392,14 +391,13 @@
       {
         "name": "Launcher",
         "id": "system_launcher",
-        "instructions": "PLease select the launcher. Walker needs to be installed separately.",
+        "instructions": "Please select the launcher.",
         "file": "~/.config/dotfiles-settings/settings/launcher",
         "type": "choose",
         "mode": "overwrite",
         "default": "rofi",
         "options": [
-          "rofi",
-          "walker"
+          "rofi"
         ]
       }
     ]

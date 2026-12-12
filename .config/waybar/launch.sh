@@ -26,7 +26,7 @@ sleep 0.5
 # Default theme: /THEMEFOLDER;/VARIATION
 # -----------------------------------------------------
 
-default_theme="/glass-center;/glass-center/default"
+default_theme="/minimal;/minimal"
 
 # -----------------------------------------------------
 # Remove incompatible themes

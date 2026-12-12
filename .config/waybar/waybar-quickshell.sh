@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 theme_file="$HOME/.config/dotfiles-settings/settings/waybar-theme.sh"
-default_theme="glass-center"
+default_theme="minimal"
 
 if [ -f "$theme_file" ]; then
     themestyle=$(cat "$theme_file")
