@@ -35,44 +35,6 @@ hl.window_rule({
     size = "400 660",
 })
 
--- App Welcome
-hl.window_rule({
-    name = "dot-welcome",
-    match = { class = "com.dotfiles.welcome" },
-    float = true,
-    center = true,
-    pin = true,
-    size = "700 600",
-})
-
-hl.window_rule({
-    name = "dot-welcome-app",
-    match = { title = "App Welcome" },
-    float = true,
-    center = true,
-    pin = true,
-    size = "700 600",
-})
-
--- App Settings
-hl.window_rule({
-    name = "dot-settings",
-    match = { class = "com.dotfiles.settings" },
-    float = true,
-    move = "monitor_w*0.5-window_w*0.5 86",
-    pin = true,
-    size = "900 600",
-})
-
-hl.window_rule({
-    name = "dot-settings-app",
-    match = { title = "App Dotfiles Settings" },
-    float = true,
-    move = "monitor_w*0.5-window_w*0.5 86",
-    pin = true,
-    size = "900 600",
-})
-
 -- Blueman Manager
 hl.window_rule({
     name = "blueman-manager",

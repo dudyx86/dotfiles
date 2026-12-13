@@ -32,10 +32,8 @@ alias settings='dotfiles-settings-app dotfiles'
 # -----------------------------------------------------
 # App Apps
 # -----------------------------------------------------
-alias dot='qs ipc call welcome toggle'
 alias dot-settings='qs -p ~/.local/share/dotfiles-settings-app/quickshell ipc call settings toggle'
 alias dot-calendar='qs ipc call calendar toggle'
-alias dot-hyprland='flatpak run com.dotfiles.hyprlandsettings'
 alias dot-sidebar='qs ipc call sidebar toggle'
 
 # -----------------------------------------------------

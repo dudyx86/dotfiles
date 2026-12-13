@@ -18,8 +18,6 @@ PanelWindow {
     implicitWidth: 380
     color: "transparent"
 
-    property bool isHyprlandSettingsInstalled: false
-
     anchors {
         right: true
         top: true
@@ -72,19 +70,6 @@ PanelWindow {
         function toggle(): void { root.isOpen = !root.isOpen }
         function open(): void { root.isOpen = true }   
         function close(): void { root.isOpen = false } 
-    }
-
-    // --- Check if flatpak is installed when window opens ---
-    Process {
-        command: ["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles-settings/scripts/dot-flatpak-installed com.dotfiles.hyprlandsettings"]
-        running: root.visible
-        
-        stdout: StdioCollector {
-            onStreamFinished: {
-                console.log(this.text.trim())
-                root.isHyprlandSettingsInstalled = (this.text.trim() === "0")
-            }
-        }
     }
 
     // --- REUSABLE COMPONENTS ---
@@ -231,25 +216,10 @@ PanelWindow {
                 spacing: 10
                 
                 AppButton { 
-                    text: "Welcome"
-                    onClicked: {
-                        root.isOpen = false
-                        Quickshell.execDetached(["bash", "-c", "qs ipc call welcome toggle"])
-                    }
-                }
-                AppButton { 
                     text: "Settings"
                     onClicked: {
                         root.isOpen = false
                         Quickshell.execDetached(["bash", "-c", "qs -p " + Quickshell.env("HOME") + "/.local/share/dotfiles-settings-app/quickshell ipc call settings toggle"])
-                    }
-                }
-                AppButton { 
-                    text: "Hyprland"
-                    visible: root.isHyprlandSettingsInstalled 
-                    onClicked: {
-                        root.isOpen = false
-                        Quickshell.execDetached(["bash", "-c", "flatpak run com.dotfiles.hyprlandsettings"])
                     }
                 }
             }

@@ -115,6 +115,5 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { description = 
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle"), { description = "Toggle microphone" })
 hl.bind("XF86Calculator", hl.dsp.exec_cmd("~/.config/dotfiles-settings/settings/calculator.sh"), { description = "Open calculator" })
 hl.bind("XF86ScreenSaver", hl.dsp.exec_cmd("hyprlock"), { description = "Open screenlock" })
-hl.bind("XF86Tools", hl.dsp.exec_cmd("flatpak run com.dotfiles.settings"), { description = "Open App Settings app" })
 hl.bind("code:238", hl.dsp.exec_cmd("brightnessctl -d smc::kbd_backlight s +10"))
 hl.bind("code:237", hl.dsp.exec_cmd("brightnessctl -d smc::kbd_backlight s 10-"))

@@ -17,9 +17,6 @@ hl.on("hyprland.start", function()
     -- Start polkit
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
 
-    -- Restore wallpaper
-    hl.exec_cmd("~/.config/dotfiles-settings/scripts/dot-wallpaper-app --restore")
-
     -- Autostart script
     hl.exec_cmd("~/.config/dotfiles-settings/scripts/dot-autostart")
 
