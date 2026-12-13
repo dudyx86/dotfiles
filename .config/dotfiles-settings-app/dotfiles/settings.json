@@ -143,54 +143,6 @@
         "default": "50x30"
       },
       {
-        "name": "Select Animation",
-        "id": "variant_animation",
-        "instructions": "Choose your preferred animation variant:",
-        "file": "~/.config/hypr/conf/animation.lua",
-        "type": "files",
-        "folder": "~/.config/hypr/conf/animations",
-        "mode": "replace",
-        "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
-      },
-      {
-        "name": "Decoration Variants",
-        "id": "variant_decoration",
-        "instructions": "Choose your preferred decoration variant:",
-        "file": "~/.config/hypr/conf/decoration.lua",
-        "type": "files",
-        "folder": "~/.config/hypr/conf/decorations",
-        "mode": "replace",
-        "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
-      },
-      {
-        "name": "Window Variants",
-        "id": "variant_window",
-        "instructions": "Choose your preferred window variant:",
-        "file": "~/.config/hypr/conf/window.lua",
-        "type": "files",
-        "folder": "~/.config/hypr/conf/windows",
-        "mode": "replace",
-        "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
-      },
-      {
-        "name": "Workspace Variants",
-        "id": "variant_workspace",
-        "instructions": "Choose your preferred workspace variant:",
-        "file": "~/.config/hypr/conf/workspace.lua",
-        "type": "files",
-        "folder": "~/.config/hypr/conf/workspaces",
-        "mode": "replace",
-        "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
-      },
-      {
         "name": "Kitty Cursor Trail",
         "id": "toggle_kittycursortrail",
         "instructions": "Do you want to enable the Kitty cursor trail?",
@@ -332,30 +284,6 @@
         "default": "$HOME/.config/dotfiles-settings/wallpapers"
       },
       {
-        "name": "Keybinding Variants",
-        "id": "variant_keybinding",
-        "instructions": "Choose your preferred keybinding variant:",
-        "file": "~/.config/hypr/conf/keybinding.lua",
-        "type": "files",
-        "folder": "~/.config/hypr/conf/keybindings",
-        "mode": "replace",
-        "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
-      },
-      {
-        "name": "Windowrule Variants",
-        "id": "variant_windowrule",
-        "instructions": "Choose your preferred windowrule variant:",
-        "file": "~/.config/hypr/conf/windowrule.lua",
-        "type": "files",
-        "folder": "~/.config/hypr/conf/windowrules",
-        "mode": "replace",
-        "match": "local name = \".*\"",
-        "default": "default.lua",
-        "filetypes": ".lua"
-      },
-      {
         "name": "Launcher",
         "id": "system_launcher",
         "instructions": "Please select the launcher.",
@@ -363,7 +291,9 @@
         "type": "choose",
         "mode": "overwrite",
         "default": "rofi",
-        "options": ["rofi"]
+        "options": [
+          "rofi"
+        ]
       }
     ]
   }
