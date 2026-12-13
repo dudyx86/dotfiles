@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-DOTFILES_DIR="$HOME/.mydotfiles/dotfiles"
+DOTFILES_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 echo ":: Installing packages..."
 sudo pacman -S --needed - < "$DOTFILES_DIR/pkglist.txt"
@@ -59,6 +59,19 @@ if [ ! -f "$HOME/.local/share/dotfiles-settings-app/colors/colors.json" ]; then
   cp "$SETTINGS_APP/colors/colors.json" "$HOME/.local/share/dotfiles-settings-app/colors/"
 fi
 install -Dm755 "$SETTINGS_APP/dotfiles-settings-app" "$HOME/.local/bin/dotfiles-settings-app"
+
+echo ":: Generating colors from default wallpaper..."
+BOOTSTRAP_WALLPAPER="$DOTFILES_DIR/.config/dotfiles-settings/wallpapers/default.jpg"
+if ! command -v matugen >/dev/null 2>&1; then
+  echo ":: matugen not installed, skipping color generation"
+  echo ":: run a wallpaper change after login to generate the palette"
+elif [ ! -f "$BOOTSTRAP_WALLPAPER" ]; then
+  echo ":: bootstrap wallpaper missing, skipping color generation"
+else
+  if ! matugen image "$BOOTSTRAP_WALLPAPER" --source-color-index 0 -m dark; then
+    echo ":: WARNING: matugen failed; Hyprland falls back to default border colors"
+  fi
+fi
 
 echo ":: Enabling services..."
 sudo systemctl enable sddm
