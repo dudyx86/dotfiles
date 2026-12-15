@@ -2,7 +2,6 @@
 # Show the keybindings registered in the running Hyprland instance.
 # Works regardless of whether the config is hyprlang or lua.
 
-launcher=$(cat "$HOME/.config/dotfiles-settings/settings/launcher" 2>/dev/null || echo rofi)
 
 keys=$(hyprctl binds -j | jq -c '.[] | select(.description != "")' | awk '
 BEGIN {
@@ -38,8 +37,4 @@ BEGIN {
     printf "%s\t%s\n", combo, desc
 }')
 
-if [ "$launcher" == "walker" ] && command -v walker >/dev/null 2>&1; then
-    printf "%s\n" "$keys" | awk -F'\t' '{ printf "%s  ➔ %s\n", $1, $2 }' | walker --dmenu -p "Keybinds"
-else
-    printf "%s\n" "$keys" | awk -F'\t' '{ printf "%s\n➔ %s\0", $1, $2 }' | rofi -dmenu -i -replace -p "Keybinds" -sep '\0' -eh 2 -config ~/.config/rofi/config-compact.rasi
-fi
+printf "%s\n" "$keys" | awk -F'\t' '{ printf "%s\n➔ %s\0", $1, $2 }' | rofi -dmenu -i -replace -p "Keybinds" -sep '\0' -eh 2 -config ~/.config/rofi/config-compact.rasi
