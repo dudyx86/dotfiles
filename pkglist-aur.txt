@@ -2,5 +2,4 @@ bibata-cursor-theme
 grimblast-git
 hyprsysteminfo
 ohmyposh
-python-pywalfox
 python-screeninfo
