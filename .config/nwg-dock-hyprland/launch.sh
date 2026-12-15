@@ -5,19 +5,14 @@
 # /____/\___/\__/_/\_\
 #
 
-DOCK_THEME="modern"
-if [ -f $HOME/.config/dotfiles-settings/settings/dock-theme ]; then
-    DOCK_THEME=$(cat $HOME/.config/dotfiles-settings/settings/dock-theme)
-fi
-echo ":: Using Dock Theme $DOCK_THEME"
-echo ":: Dock Autohide $DOCK_AUTOHIDE"
+echo ":: Using Dock Theme glass"
 if [ ! -f $HOME/.config/dotfiles-settings/settings/dock-disabled ]; then
     killall nwg-dock-hyprland
     sleep 0.5
     if [ -f $HOME/.config/dotfiles-settings/settings/dock-autohide ]; then
-        nwg-dock-hyprland -d -i 32 -w 5 -mb 10 -x -s themes/$DOCK_THEME/style.css -c "$HOME/.config/hypr/scripts/launcher.sh"
+        nwg-dock-hyprland -d -i 32 -w 5 -mb 10 -x -s themes/glass/style.css -c "$HOME/.config/hypr/scripts/launcher.sh"
     else
-        nwg-dock-hyprland -i 32 -w 5 -mb 10 -x -s themes/$DOCK_THEME/style.css -c "$HOME/.config/hypr/scripts/launcher.sh"
+        nwg-dock-hyprland -i 32 -w 5 -mb 10 -x -s themes/glass/style.css -c "$HOME/.config/hypr/scripts/launcher.sh"
     fi
 else
     killall nwg-dock-hyprland
