@@ -225,10 +225,6 @@ info "Matugen updated"
 qs ipc call theme-manager reload
 info "Quickshell Theme updated"
 
-# Update App Dotfiles Settings theme
-qs -p $HOME/.local/share/dotfiles-settings-app/quickshell ipc call theme-manager reload
-info "App Dotfiles Settings Theme updated"
-
 # Reload Waybar
 if pgrep -x "waybar" > /dev/null
 then

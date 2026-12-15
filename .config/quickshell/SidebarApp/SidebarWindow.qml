@@ -210,22 +210,6 @@ PanelWindow {
 
             Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Theme.primary; opacity: 0.3 }
 
-            // --- THREE BUTTONS ROW ---
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 10
-                
-                AppButton { 
-                    text: "Settings"
-                    onClicked: {
-                        root.isOpen = false
-                        Quickshell.execDetached(["bash", "-c", "qs -p " + Quickshell.env("HOME") + "/.local/share/dotfiles-settings-app/quickshell ipc call settings toggle"])
-                    }
-                }
-            }
-
-            Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Theme.primary; opacity: 0.3 }
-
             // --- SCROLLABLE CONTENT ---
             ScrollView {
                 id: scrollView 

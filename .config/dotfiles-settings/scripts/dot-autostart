@@ -35,10 +35,6 @@ sleep 0.5
 qs &
 sleep 0.5
 
-# Start App Settings App
-PROFILE="dotfiles" qs -p $HOME/.local/share/dotfiles-settings-app/quickshell &
-info "App Dotfiles Settings started"
-
 # Start Quickshell Overview
 qs -p $HOME/.config/quickshell/overview &
 info "Quickshell Overview started"

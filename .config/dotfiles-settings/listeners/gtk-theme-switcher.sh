@@ -49,10 +49,6 @@ apply_theme() {
         qs ipc call theme-manager reload
         echo "Quickshell Theme updated"
 
-        # Update App Dotfiles Settings theme
-        qs -p $HOME/.local/share/dotfiles-settings-app/quickshell ipc call theme-manager reload
-        echo "App Dotfiles Settings Theme updated"
-
         # Reload Waybar
         nohup bash -c "$HOME/.config/waybar/launch.sh" > /dev/null 2>&1 &
         disown
