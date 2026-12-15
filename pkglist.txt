@@ -78,7 +78,6 @@ udiskie
 udisks2
 unzip
 uwsm
-vim
 vlc
 waybar
 wget
