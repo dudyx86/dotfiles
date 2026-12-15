@@ -98,13 +98,3 @@ hl.window_rule({
     center = true,
     size = "1000 700",
 })
-
--- Dotfiles Sidepad
-hl.window_rule({
-    name = "dotfiles-sidepad",
-    match = { class = "dotfiles-sidepad" },
-    float = true,
-    pin = true,
-    center = true,
-    size = "1000 700",
-})
