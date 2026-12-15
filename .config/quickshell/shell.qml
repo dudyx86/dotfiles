@@ -19,4 +19,5 @@ ShellRoot {
     SidebarWindow {}
     CalendarWindow {}
     WallpaperWindow {}
+    PowerWindow {}
 }
