@@ -41,7 +41,6 @@ ln -sf "$DOTFILES_DIR/.config/quickshell" "$HOME/.config/quickshell"
 ln -sf "$DOTFILES_DIR/.config/rofi" "$HOME/.config/rofi"
 ln -sf "$DOTFILES_DIR/.config/swaync" "$HOME/.config/swaync"
 ln -sf "$DOTFILES_DIR/.config/waybar" "$HOME/.config/waybar"
-ln -sf "$DOTFILES_DIR/.config/xsettingsd" "$HOME/.config/xsettingsd"
 
 echo ":: Generating colors from default wallpaper..."
 BOOTSTRAP_WALLPAPER="$DOTFILES_DIR/.config/dotfiles-settings/wallpapers/default.jpg"
