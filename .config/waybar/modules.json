@@ -51,9 +51,9 @@
   // Cliphist
   "custom/cliphist": {
     "format": "",
-    "on-click": "sleep 0.1 && ~/.config/dotfiles-settings/scripts/dot-cliphist",
-    "on-click-right": "sleep 0.1 && ~/.config/dotfiles-settings/scripts/dot-cliphist d",
-    "on-click-middle": "sleep 0.1 && ~/.config/dotfiles-settings/scripts/dot-cliphist w",
+    "on-click": "sleep 0.1 && ~/.config/rofi/scripts/cliphist",
+    "on-click-right": "sleep 0.1 && ~/.config/rofi/scripts/cliphist d",
+    "on-click-middle": "sleep 0.1 && ~/.config/rofi/scripts/cliphist w",
     "tooltip-format": "Left: Open clipboard Manager\nRight: Delete an entry\nMiddle: Clear list",
     "on-scroll-up": "true",
     "on-scroll-down": "true"
@@ -89,7 +89,7 @@
   "custom/hyprshade": {
     "format": "",
     "tooltip-format": "Toggle Screen Shader",
-    "on-click": "sleep 0.5; ~/.config/dotfiles-settings/scripts/dot-toggle-hyprsunset",
+    "on-click": "sleep 0.5; ~/.config/dotfiles/scripts/toggle-hyprsunset",
     "on-scroll-up": "true",
     "on-scroll-down": "true"
   },
@@ -139,14 +139,14 @@
   // CPU
   "cpu": {
     "format": "/ C {usage}% ",
-    "on-click": "~/.config/dotfiles-settings/settings/system-monitor.sh",
+    "on-click": "~/.config/dotfiles/settings/system-monitor.sh",
     "on-scroll-up": "true",
     "on-scroll-down": "true"
   },
   // Memory
   "memory": {
     "format": "/ M {}% ",
-    "on-click": "~/.config/dotfiles-settings/settings/system-monitor.sh",
+    "on-click": "~/.config/dotfiles/settings/system-monitor.sh",
     "on-scroll-up": "true",
     "on-scroll-down": "true"
   },
@@ -155,7 +155,7 @@
     "interval": 30,
     "format": "D {percentage_used}% ",
     "path": "/",
-    "on-click": "~/.config/dotfiles-settings/settings/system-monitor.sh",
+    "on-click": "~/.config/dotfiles/settings/system-monitor.sh",
     "on-scroll-up": "true",
     "on-scroll-down": "true"
   },
@@ -201,8 +201,8 @@
     "tooltip-format-ethernet": " {ifname}\nIP: {ipaddr}\n up: {bandwidthUpBits} down: {bandwidthDownBits}",
     "tooltip-format-disconnected": "Disconnected",
     "max-length": 50,
-    "on-click": "~/.config/dotfiles-settings/settings/networkmanager.sh",
-    "on-click-right": "~/.config/dotfiles-settings/scripts/nm-applet.sh toggle"
+    "on-click": "~/.config/dotfiles/settings/networkmanager.sh",
+    "on-click-right": "~/.config/dotfiles/scripts/nm-applet.sh toggle"
   },
   // Battery
   "battery": {
@@ -260,7 +260,7 @@
   // "format-disabled": "",
   // "format-off": "",
   // "interval": 30,
-  // "on-click": "sleep 0.1 && ~/.config/dotfiles-settings/settings/bluetooth.sh",
+  // "on-click": "sleep 0.1 && ~/.config/dotfiles/settings/bluetooth.sh",
   // "tooltip-format-connected": "Connected devices: {num_connections} connected\n\n{device_enumerate}",
   // "tooltip-format-enumerate-connected": "{device_alias}",
   // "tooltip-format-enumerate-connected-battery": "{device_alias}\t| Battery life: {device_battery_percentage}%",

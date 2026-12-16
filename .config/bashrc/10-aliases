@@ -17,15 +17,15 @@ alias shutdown='systemctl poweroff'
 alias v='$EDITOR'
 alias vim='$EDITOR'
 alias wifi='nmtui'
-alias arch-cleanup='~/.config/dotfiles-settings/scripts/arch/cleanup.sh'
-alias apps='~/.config/dotfiles-settings/bin/dot-apps'
-alias screenshot='~/.config/dotfiles-settings/bin/dot-screenshot'
-alias updates='~/.config/dotfiles-settings/scripts/dot-install-system-updates'
-alias filemanager='~/.config/dotfiles-settings/settings/filemanager'
+alias arch-cleanup='~/.config/dotfiles/scripts/arch/cleanup.sh'
+alias apps='~/.config/dotfiles/scripts/apps'
+alias screenshot='~/.config/dotfiles/scripts/screenshot'
+alias updates='~/.config/dotfiles/scripts/install-system-updates'
+alias filemanager='~/.config/dotfiles/settings/filemanager'
 alias lock='hyprlock'
 alias clock='tty-clock'
-alias system='~/.config/dotfiles-settings/settings/systemmonitor'
-alias quick='~/.config/dotfiles-settings/bin/dot-quicklinks'
+alias system='~/.config/dotfiles/settings/systemmonitor'
+alias quick='~/.config/dotfiles/scripts/quicklinks'
 
 # -----------------------------------------------------
 # App Apps
@@ -56,7 +56,7 @@ alias sbrd='./mvnw spring-boot:run -Dspring-boot.run.jvmArguments="-agentlib:jdw
 # -----------------------------------------------------
 # Scripts
 # -----------------------------------------------------
-alias ascii='~/.config/dotfiles-settings/scripts/dot-ascii-header'
+alias ascii='~/.config/dotfiles/scripts/ascii-header'
 
 # -----------------------------------------------------
 # System

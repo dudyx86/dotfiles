@@ -16,5 +16,5 @@ if [ -d $CACHE_FOLDER ]; then
     rm  -rf $CACHE_FOLDER
     mkdir -p $CACHE_FOLDER
     info "Restore Default Wallpaper"
-    $HOME/.config/dotfiles-settings/scripts/dot-wallpaper $HOME/.config/dotfiles-settings/wallpapers/default.jpg
+    $HOME/.config/dotfiles/scripts/wallpaper $HOME/.config/dotfiles/wallpapers/default.jpg
 fi

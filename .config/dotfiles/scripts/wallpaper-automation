@@ -9,13 +9,13 @@
 dot_cache_folder="$HOME/.cache/dotfiles/hyprland-dotfiles"
 
 # Notifications
-source "$HOME/.config/dotfiles-settings/scripts/dot-notification-handler"
+source "$HOME/.config/dotfiles/scripts/notification-handler"
 APP_NAME="Waypaper"
 NOTIFICATION_ICON="preferences-desktop-wallpaper-symbolic"
 
-sec=$(cat ~/.config/dotfiles-settings/settings/wallpaper-automation)
+sec=$(cat ~/.config/dotfiles/settings/wallpaper-automation)
 _setWallpaperRandomly() {
-    $HOME/.config/dotfiles-settings/scripts/dot-wallpaper --random
+    $HOME/.config/dotfiles/scripts/wallpaper --random
     echo ":: Next wallpaper in $sec seconds..."
     sleep $sec
     _setWallpaperRandomly
@@ -36,6 +36,6 @@ else
         --i "${NOTIFICATION_ICON}" \
         --m "Wallpaper automation process stopped."
     echo ":: Wallpaper automation script process $wp stopped"
-    wp=$(pgrep -f dot-wallpaper-automation)
+    wp=$(pgrep -f wallpaper-automation)
     kill -KILL $wp
 fi

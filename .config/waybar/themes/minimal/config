@@ -7,7 +7,7 @@
     "spacing": 0,
     // Load Modules
     "include": [
-        "~/.config/dotfiles-settings/settings/waybar-quicklinks.json",
+        "~/.config/dotfiles/settings/waybar-quicklinks.json",
         "~/.config/waybar/modules.json"
     ],
     // Updates Count
@@ -15,10 +15,10 @@
         "format": "   {}",
         "escape": true,
         "return-type": "json",
-        "exec": "~/.config/dotfiles-settings/scripts/dot-check-system-updates",
+        "exec": "~/.config/dotfiles/scripts/check-system-updates",
         "restart-interval": 60,
-        "on-click": "~/.config/dotfiles-settings/settings/installupdates.sh",
-        "on-click-right": "~/.config/dotfiles-settings/settings/software.sh"
+        "on-click": "~/.config/dotfiles/settings/installupdates.sh",
+        "on-click-right": "~/.config/dotfiles/settings/software.sh"
     },
     // Pulseaudio
     "pulseaudio": {

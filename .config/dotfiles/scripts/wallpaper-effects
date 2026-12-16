@@ -7,7 +7,7 @@
 #
 
 # Notifications
-source "$HOME/.config/dotfiles-settings/scripts/dot-notification-handler"
+source "$HOME/.config/dotfiles/scripts/notification-handler"
 APP_NAME="Waypaper"
 NOTIFICATION_ICON="preferences-desktop-wallpaper-symbolic"
 
@@ -22,6 +22,6 @@ options="$(ls ~/.config/hypr/effects/wallpaper/)\noff"
 # Open rofi
 choice=$(echo -e "$options" | rofi -dmenu -replace -config ~/.config/rofi/config-themes.rasi -i -no-show-icons -l 5 -width 30)
 if [ ! -z $choice ]; then
-    echo "$choice" > "$HOME/.config/dotfiles-settings/settings/wallpaper-effect"
-    $HOME/.config/dotfiles-settings/scripts/dot-wallpaper "$(cat $cache_file)"
+    echo "$choice" > "$HOME/.config/dotfiles/settings/wallpaper-effect"
+    $HOME/.config/dotfiles/scripts/wallpaper "$(cat $cache_file)"
 fi

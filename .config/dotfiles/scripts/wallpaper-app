@@ -14,7 +14,7 @@ if [ "$1" == "--restore" ]; then
     info "Using awww with Quickshell Wallpaper Selector."
     exit
 elif [ "$1" == "--random" ]; then
-    $HOME/.config/dotfiles-settings/scripts/dot-wallpaper --random
+    $HOME/.config/dotfiles/scripts/wallpaper --random
     exit
 fi
 

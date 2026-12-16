@@ -18,8 +18,8 @@ prompt='Screenshot'
 mesg="DIR: ~/Screenshots"
 
 # Defaults if the settings files are missing
-SAVE_DIR=$(cat ~/.config/dotfiles-settings/settings/screenshot-folder 2>/dev/null || echo "$HOME/Pictures")
-SAVE_FILENAME=$(cat ~/.config/dotfiles-settings/settings/screenshot-filename 2>/dev/null || echo "screenshot_$(date +%d%m%Y_%H%M%S).jpg")
+SAVE_DIR=$(cat ~/.config/dotfiles/settings/screenshot-folder 2>/dev/null || echo "$HOME/Pictures")
+SAVE_FILENAME=$(cat ~/.config/dotfiles/settings/screenshot-filename 2>/dev/null || echo "screenshot_$(date +%d%m%Y_%H%M%S).jpg")
 eval screenshot_folder="$SAVE_DIR"
 eval NAME="$SAVE_FILENAME"
 
@@ -31,12 +31,12 @@ case "${NAME##*.}" in
 esac
 
 # Notifications
-source "$HOME/.config/dotfiles-settings/scripts/dot-notification-handler"
+source "$HOME/.config/dotfiles/scripts/notification-handler"
 APP_NAME="Screen Capture"
 NOTIFICATION_ICON="camera-photo-symbolic"
 
 # Screenshot Editor
-export GRIMBLAST_EDITOR="$(cat ~/.config/dotfiles-settings/settings/screenshot-editor)"
+export GRIMBLAST_EDITOR="$(cat ~/.config/dotfiles/settings/screenshot-editor)"
 
 # Example for keybindings
 # bind = SUPER, p, exec, grimblast save active

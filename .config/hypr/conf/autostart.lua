@@ -12,13 +12,13 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swayosd-server")
 
     -- Start listeners
-    hl.exec_cmd("~/.config/dotfiles-settings/listeners.sh --startall")
+    hl.exec_cmd("~/.config/dotfiles/scripts/listeners.sh --startall")
 
     -- Start polkit
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
 
     -- Autostart script
-    hl.exec_cmd("~/.config/dotfiles-settings/scripts/dot-autostart")
+    hl.exec_cmd("~/.config/dotfiles/scripts/autostart")
 
     -- Load GTK settings
     hl.exec_cmd("~/.config/hypr/scripts/gtk.sh")

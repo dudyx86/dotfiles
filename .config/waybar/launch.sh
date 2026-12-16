@@ -32,20 +32,20 @@ default_theme="/minimal;/minimal"
 # Remove incompatible themes
 # -----------------------------------------------------
 
-if [ -f ~/.config/dotfiles-settings/settings/waybar-theme.sh ]; then
-    themestyle=$(cat ~/.config/dotfiles-settings/settings/waybar-theme.sh)
+if [ -f ~/.config/dotfiles/settings/waybar-theme.sh ]; then
+    themestyle=$(cat ~/.config/dotfiles/settings/waybar-theme.sh)
     case "$themestyle" in
     "/modern;/modern/light")
-        echo "$default_theme" >~/.config/dotfiles-settings/settings/waybar-theme.sh
+        echo "$default_theme" >~/.config/dotfiles/settings/waybar-theme.sh
         ;;
     "/modern;/modern/dark")
-        echo "$default_theme" >~/.config/dotfiles-settings/settings/waybar-theme.sh
+        echo "$default_theme" >~/.config/dotfiles/settings/waybar-theme.sh
         ;;
     "/default;/default/light")
-        echo "$default_theme" >~/.config/dotfiles-settings/settings/waybar-theme.sh
+        echo "$default_theme" >~/.config/dotfiles/settings/waybar-theme.sh
         ;;
     "/default;/default/dark")
-        echo "$default_theme" >~/.config/dotfiles-settings/settings/waybar-theme.sh
+        echo "$default_theme" >~/.config/dotfiles/settings/waybar-theme.sh
         ;;
     *)
         echo
@@ -66,14 +66,14 @@ if [ -f ~/.config/dotfiles-settings/settings/waybar-theme.sh ]; then
 fi
 
 # -----------------------------------------------------
-# Get current theme information from ~/.config/dotfiles-settings/settings/waybar-theme.sh
+# Get current theme information from ~/.config/dotfiles/settings/waybar-theme.sh
 # -----------------------------------------------------
 
-if [ -f ~/.config/dotfiles-settings/settings/waybar-theme.sh ]; then
-    themestyle=$(cat ~/.config/dotfiles-settings/settings/waybar-theme.sh)
+if [ -f ~/.config/dotfiles/settings/waybar-theme.sh ]; then
+    themestyle=$(cat ~/.config/dotfiles/settings/waybar-theme.sh)
 else
-    touch ~/.config/dotfiles-settings/settings/waybar-theme.sh
-    echo "$default_theme" >~/.config/dotfiles-settings/settings/waybar-theme.sh
+    touch ~/.config/dotfiles/settings/waybar-theme.sh
+    echo "$default_theme" >~/.config/dotfiles/settings/waybar-theme.sh
     themestyle=$default_theme
 fi
 
@@ -106,12 +106,12 @@ _toggle_module() {
     fi
 }
 
-_toggle_module "custom/appmenu" "$HOME/.config/dotfiles-settings/settings/waybar_appmenu.sh"
-_toggle_module "wlr/taskbar" "$HOME/.config/dotfiles-settings/settings/waybar_taskbar.sh"
-_toggle_module "group/quicklinks" "$HOME/.config/dotfiles-settings/settings/waybar_quicklinks.sh"
-_toggle_module "hyprland/window" "$HOME/.config/dotfiles-settings/settings/waybar_window.sh"
-_toggle_module "network" "$HOME/.config/dotfiles-settings/settings/waybar_network.sh"
-_toggle_module "tray" "$HOME/.config/dotfiles-settings/settings/waybar_systray.sh"
+_toggle_module "custom/appmenu" "$HOME/.config/dotfiles/settings/waybar_appmenu.sh"
+_toggle_module "wlr/taskbar" "$HOME/.config/dotfiles/settings/waybar_taskbar.sh"
+_toggle_module "group/quicklinks" "$HOME/.config/dotfiles/settings/waybar_quicklinks.sh"
+_toggle_module "hyprland/window" "$HOME/.config/dotfiles/settings/waybar_window.sh"
+_toggle_module "network" "$HOME/.config/dotfiles/settings/waybar_network.sh"
+_toggle_module "tray" "$HOME/.config/dotfiles/settings/waybar_systray.sh"
 
 # -----------------------------------------------------
 # Loading the configuration
@@ -129,7 +129,7 @@ if [ -f ~/.config/waybar/themes${arrThemes[1]}/style-custom.css ]; then
 fi
 
 # Check if waybar-disabled file exists
-if [ ! -f $HOME/.config/dotfiles-settings/settings/waybar-disabled ]; then
+if [ ! -f $HOME/.config/dotfiles/settings/waybar-disabled ]; then
     HYPRLAND_SIGNATURE=$(hyprctl instances -j | jq -r '.[0].instance')
     HYPRLAND_INSTANCE_SIGNATURE="$HYPRLAND_SIGNATURE" waybar -c ~/.config/waybar/themes${arrThemes[0]}/$config_file -s ~/.config/waybar/themes${arrThemes[1]}/$style_file &
     # env GTK_DEBUG=interactive waybar -c ~/.config/waybar/themes${arrThemes[0]}/$config_file -s ~/.config/waybar/themes${arrThemes[1]}/$style_file &

@@ -7,9 +7,9 @@
 #            |___/ |___/                         |___/
 #
 
-if [ -f $HOME/.config/dotfiles-settings/settings/waybar-disabled ]; then
-    rm $HOME/.config/dotfiles-settings/settings/waybar-disabled
+if [ -f $HOME/.config/dotfiles/settings/waybar-disabled ]; then
+    rm $HOME/.config/dotfiles/settings/waybar-disabled
 else
-    touch $HOME/.config/dotfiles-settings/settings/waybar-disabled
+    touch $HOME/.config/dotfiles/settings/waybar-disabled
 fi
 $HOME/.config/waybar/launch.sh &

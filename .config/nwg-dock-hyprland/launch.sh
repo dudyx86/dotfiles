@@ -6,10 +6,10 @@
 #
 
 echo ":: Using Dock Theme glass"
-if [ ! -f $HOME/.config/dotfiles-settings/settings/dock-disabled ]; then
+if [ ! -f $HOME/.config/nwg-dock-hyprland/dock-disabled ]; then
     killall nwg-dock-hyprland
     sleep 0.5
-    if [ -f $HOME/.config/dotfiles-settings/settings/dock-autohide ]; then
+    if [ -f $HOME/.config/nwg-dock-hyprland/dock-autohide ]; then
         nwg-dock-hyprland -d -i 32 -w 5 -mb 10 -x -s themes/glass/style.css -c "$HOME/.config/hypr/scripts/launcher.sh"
     else
         nwg-dock-hyprland -i 32 -w 5 -mb 10 -x -s themes/glass/style.css -c "$HOME/.config/hypr/scripts/launcher.sh"

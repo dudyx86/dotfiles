@@ -185,7 +185,7 @@ PanelWindow {
                 ActionIcon {
                     iconTxt: "󰔎"
                     onClicked: {
-                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles-settings/scripts/dot-toggle-theme"])
+                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles/scripts/toggle-theme"])
                     }
                 }
 
@@ -193,7 +193,7 @@ PanelWindow {
                     iconTxt: "" 
                     onClicked: {
                         root.isOpen = false
-                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles-settings/settings/hyprpicker.sh"])
+                        Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles/settings/hyprpicker.sh"])
                     }
                 }
 
@@ -533,7 +533,7 @@ PanelWindow {
                             id: waybarSwitch
                             property bool ready: false
                             Process {
-                                command: ["bash", "-c", "test -f ~/.config/dotfiles-settings/settings/waybar-disabled && echo 0 || echo 1"]
+                                command: ["bash", "-c", "test -f ~/.config/dotfiles/settings/waybar-disabled && echo 0 || echo 1"]
                                 running: root.isOpen 
                                 stdout: StdioCollector {
                                     onStreamFinished: {
@@ -546,8 +546,8 @@ PanelWindow {
                             onClicked: {
                                 if (!ready) return;
                                 let fileCmd = checked 
-                                ? "rm -f ~/.config/dotfiles-settings/settings/waybar-disabled"
-                                : "touch ~/.config/dotfiles-settings/settings/waybar-disabled"       
+                                ? "rm -f ~/.config/dotfiles/settings/waybar-disabled"
+                                : "touch ~/.config/dotfiles/settings/waybar-disabled"       
                                 console.log("Waybar cmd: " + fileCmd)
                                 Quickshell.execDetached(["bash", "-c", fileCmd + ";" + Quickshell.env("HOME") + "/.config/waybar/launch.sh"])
                             }
@@ -564,7 +564,7 @@ PanelWindow {
                                 background: Rectangle { color: Theme.background; border.color: Theme.primary; border.width: 1; radius: 8 }
                                 AppMenuItem { text: "Edit Quicklinks"; onClicked: {
                                         root.isOpen = false
-                                        Quickshell.execDetached(["gnome-text-editor", Quickshell.env("HOME") + "/.config/dotfiles-settings/settings/waybar-quicklinks.json"])
+                                        Quickshell.execDetached(["gnome-text-editor", Quickshell.env("HOME") + "/.config/dotfiles/settings/waybar-quicklinks.json"])
                                     }
                                 }
                                 AppMenuItem { text: "Reload Waybar"; onClicked: {
@@ -584,7 +584,7 @@ PanelWindow {
                             id: dockSwitch
                             property bool ready: false
                             Process {
-                                command: ["bash", "-c", "test -f ~/.config/dotfiles-settings/settings/dock-disabled && echo 0 || echo 1"]
+                                command: ["bash", "-c", "test -f ~/.config/nwg-dock-hyprland/dock-disabled && echo 0 || echo 1"]
                                 running: root.isOpen 
                                 stdout: StdioCollector {
                                     onStreamFinished: {
@@ -597,8 +597,8 @@ PanelWindow {
                             onClicked: {
                                 if (!ready) return;
                                 let fileCmd = checked 
-                                ? "rm -f ~/.config/dotfiles-settings/settings/dock-disabled"
-                                : "touch ~/.config/dotfiles-settings/settings/dock-disabled"
+                                ? "rm -f ~/.config/nwg-dock-hyprland/dock-disabled"
+                                : "touch ~/.config/nwg-dock-hyprland/dock-disabled"
                                 console.log("Dock cmd: " + fileCmd)
                                 Quickshell.execDetached(["bash", "-c", fileCmd + "; " + Quickshell.env("HOME") + "/.config/nwg-dock-hyprland/launch.sh"])
                             }
@@ -615,7 +615,7 @@ PanelWindow {
                             id: gamemodeSwitch
                             property bool ready: false
                             Process {
-                                command: ["bash", "-c", "test -f ~/.config/dotfiles-settings/settings/gamemode-enabled && echo 0 || echo 1"]
+                                command: ["bash", "-c", "test -f ~/.config/dotfiles/settings/gamemode-enabled && echo 0 || echo 1"]
                                 running: root.isOpen 
                                 stdout: StdioCollector {
                                     onStreamFinished: {
@@ -642,7 +642,7 @@ PanelWindow {
                             id: fastfetchSwitch
                             property bool ready: false
                             Process {
-                                command: ["bash", "-c", "test -f ~/.config/dotfiles-settings/settings/hide-fastfetch && echo 1 || echo 0"]
+                                command: ["bash", "-c", "test -f ~/.config/dotfiles/settings/hide-fastfetch && echo 1 || echo 0"]
                                 running: root.isOpen 
                                 stdout: StdioCollector {
                                     onStreamFinished: {
@@ -654,7 +654,7 @@ PanelWindow {
                             }
                             onClicked: {
                                 if (!ready) return;
-                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles-settings/scripts/dot-toggle-fastfetch"])
+                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/quickshell/scripts/toggle-fastfetch"])
                             }
                         }
                         Item { implicitWidth: 28 } 
@@ -671,7 +671,7 @@ PanelWindow {
                             iconTxt: ""
                             onClicked: {
                                 root.isOpen = false
-                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles-settings/scripts/dot-wallpaper-app"])
+                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles/scripts/wallpaper-app"])
                             }
                         }
                     }

@@ -6,17 +6,17 @@ You can reload waybar with SUPER + SHIFT + B
 {
     "custom/quicklink_browser": {
         "format": "",
-        "on-click": "~/.config/dotfiles-settings/settings/browser.sh",
+        "on-click": "~/.config/dotfiles/settings/browser.sh",
         "tooltip-format": "Open Browser"
     },
     "custom/quicklink_filemanager": {
         "format": "",
-        "on-click": "~/.config/dotfiles-settings/settings/filemanager",
+        "on-click": "~/.config/dotfiles/settings/filemanager",
         "tooltip-format": "Open Filemanager"
     },
     "custom/quicklink_email": {
         "format": "",
-        "on-click": "~/.config/dotfiles-settings/settings/email",
+        "on-click": "~/.config/dotfiles/settings/email",
         "tooltip-format": "Open Email Client"
     },
     "custom/quicklink_chromium": {
@@ -41,7 +41,7 @@ You can reload waybar with SUPER + SHIFT + B
     },
     "custom/quicklink_calculator": {
         "format": "",
-        "on-click": "~/.config/dotfiles-settings/settings/calculator.sh",
+        "on-click": "~/.config/dotfiles/settings/calculator.sh",
         "tooltip-format": "Open calculator"
     },
 /*

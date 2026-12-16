@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Notifications
-source "$HOME/.config/dotfiles-settings/scripts/dot-notification-handler"
+source "$HOME/.config/dotfiles/scripts/notification-handler"
 APP_NAME="System"
 NOTIFICATION_ICON="battery-low-symbolic"
 

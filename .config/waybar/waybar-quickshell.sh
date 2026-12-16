@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-theme_file="$HOME/.config/dotfiles-settings/settings/waybar-theme.sh"
+theme_file="$HOME/.config/dotfiles/settings/waybar-theme.sh"
 default_theme="minimal"
 
 if [ -f "$theme_file" ]; then

@@ -76,12 +76,12 @@ PanelWindow {
     }
 
     // Default fallback folder just in case the file doesn't exist
-    property string wallpaperFolder: "file://" + Quickshell.env("HOME") + "/.config/dotfiles-settings/wallpapers"
+    property string wallpaperFolder: "file://" + Quickshell.env("HOME") + "/.config/dotfiles/wallpapers"
 
     Process {
         id: folderLoader
         // Call cat directly and pass the path as the second array item
-        command: ["cat", Quickshell.env("HOME") + "/.config/dotfiles-settings/settings/wallpaper-folder"]
+        command: ["cat", Quickshell.env("HOME") + "/.config/dotfiles/settings/wallpaper-folder"]
         running: true
         
         stdout: StdioCollector {
@@ -199,7 +199,7 @@ PanelWindow {
                             text: "Random Wallpaper"
                             onClicked: {
                                 root.isOpen = false
-                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles-settings/scripts/dot-wallpaper --random"])
+                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles/scripts/wallpaper --random"])
                             } 
                         }
                         
@@ -207,7 +207,7 @@ PanelWindow {
                             text: "Wallpaper Effects"
                             onClicked: {
                                 root.isOpen = false
-                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles-settings/scripts/dot-wallpaper-effects"])
+                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles/scripts/wallpaper-effects"])
                             } 
                         }
 
@@ -215,7 +215,7 @@ PanelWindow {
                             text: "Clear Wallpaper Cache"
                             onClicked: {
                                 root.isOpen = false
-                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/dotfiles-settings/scripts/dot-clear-wallpaper-cache"])
+                                Quickshell.execDetached(["bash", "-c", Quickshell.env("HOME") + "/.config/quickshell/scripts/clear-wallpaper-cache"])
                             } 
                         }
 
@@ -361,7 +361,7 @@ PanelWindow {
                             cursorShape: Qt.PointingHandCursor
                             
                             onClicked: {
-                                let scriptPath = Quickshell.env("HOME") + "/.config/dotfiles-settings/scripts/dot-wallpaper";
+                                let scriptPath = Quickshell.env("HOME") + "/.config/dotfiles/scripts/wallpaper";
                                 Quickshell.execDetached(["bash", "-c", scriptPath + " '" + model.filePath + "'"]);
                             }
                         }

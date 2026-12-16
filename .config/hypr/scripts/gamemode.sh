@@ -8,17 +8,17 @@
 dot_cache_folder="$HOME/.cache/dotfiles/hyprland-dotfiles"
 
 # Notifications
-source "$HOME/.config/dotfiles-settings/scripts/dot-notification-handler"
+source "$HOME/.config/dotfiles/scripts/notification-handler"
 APP_NAME="System"
 NOTIFICATION_ICON="joystick"
 
-if [ -f "$HOME/.config/dotfiles-settings/settings/gamemode-enabled" ]; then
+if [ -f "$HOME/.config/dotfiles/settings/gamemode-enabled" ]; then
   if [ -f "$dot_cache_folder/restart-wpauto" ]; then
     rm "$dot_cache_folder/restart-wpauto"
-    "$HOME/.config/dotfiles-settings/scripts/dot-wallpaper-automation" &
+    "$HOME/.config/dotfiles/scripts/wallpaper-automation" &
   fi
   hyprctl reload
-  rm "$HOME/.config/dotfiles-settings/settings/gamemode-enabled"
+  rm "$HOME/.config/dotfiles/settings/gamemode-enabled"
   notify_user --a "${APP_NAME}" \
             --i "${NOTIFICATION_ICON}" \
             --s "Gamemode deactivated" \
@@ -26,10 +26,10 @@ if [ -f "$HOME/.config/dotfiles-settings/settings/gamemode-enabled" ]; then
 else
   if [ -f "$dot_cache_folder/wallpaper-automation" ]; then
     touch "$dot_cache_folder/restart-wpauto"
-    "$HOME/.config/dotfiles-settings/scripts/dot-wallpaper-automation"
+    "$HOME/.config/dotfiles/scripts/wallpaper-automation"
   fi
   hyprctl eval "activate_gamemode()"
-  touch "$HOME/.config/dotfiles-settings/settings/gamemode-enabled"
+  touch "$HOME/.config/dotfiles/settings/gamemode-enabled"
   notify_user --a "${APP_NAME}" \
           --i "${NOTIFICATION_ICON}" \
           --s "Gamemode activated" \

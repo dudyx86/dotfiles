@@ -7,16 +7,16 @@ NOTIFICATIONS=false
 SKIP=false
 CACHE_FOLDER="$HOME/.cache/dotfiles/hyprland-dotfiles"
 CACHE_FILE="$CACHE_FOLDER/current_wallpaper"
-DEFAULT_WALLPAPER="$HOME/.config/dotfiles-settings/wallpapers/default.jpg"
+DEFAULT_WALLPAPER="$HOME/.config/dotfiles/wallpapers/default.jpg"
 BLURRED_WALLPAPER="$CACHE_FOLDER/blurred_wallpaper.png"
 SQUARE_WALLPAPER="$CACHE_FOLDER/square_wallpaper.png"
 RASI_FILE="$CACHE_FOLDER/current_wallpaper.rasi"
 
 # Settings
-SETTINGS_BLUR="$HOME/.config/dotfiles-settings/settings/blur.sh"
-SETTINGS_WALLPAPER_FOLDER="$HOME/.config/dotfiles-settings/settings/wallpaper-folder"
-SETTINGS_WALLPAPER_EFFECT="$HOME/.config/dotfiles-settings/settings/wallpaper-effect"
-SETTINGS_TRANSITION_EFFECT=$(cat $HOME/.config/dotfiles-settings/settings/wallpaper-transition-effect)
+SETTINGS_BLUR="$HOME/.config/dotfiles/settings/blur.sh"
+SETTINGS_WALLPAPER_FOLDER="$HOME/.config/dotfiles/settings/wallpaper-folder"
+SETTINGS_WALLPAPER_EFFECT="$HOME/.config/dotfiles/settings/wallpaper-effect"
+SETTINGS_TRANSITION_EFFECT=$(cat $HOME/.config/dotfiles/settings/wallpaper-transition-effect)
 # Blur
 BLUR="50x30"
 BLUR=$(cat $SETTINGS_BLUR)
@@ -37,7 +37,7 @@ error() { echo -e "${RED}[ERROR]${NC} $1" >&2; }
 # ==========================================
 
 show_help() {
-    echo "Usage: dot-wallpaper PATH_TO_IMAGE [OPTIONS]"
+    echo "Usage: wallpaper PATH_TO_IMAGE [OPTIONS]"
     echo "  DEFAULT:               $DEFAULT_WALLPAPER"
     echo ""
     echo "Core Parameters:"
@@ -57,7 +57,7 @@ send_notification() {
     local message="$2"
     if [ "$NOTIFICATIONS" = true ]; then
         # You can adjust the icon or app name here
-        notify-send -a "dot-wallpaper" -i "preferences-desktop-wallpaper-symbolic" "$title" "$message"
+        notify-send -a "wallpaper" -i "preferences-desktop-wallpaper-symbolic" "$title" "$message"
     fi
 }
 

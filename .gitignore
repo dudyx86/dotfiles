@@ -9,11 +9,11 @@
 .config/kitty/colors-matugen.conf
 .config/nwg-dock-hyprland/colors.css
 .config/nwg-dock-hyprland/style.css
-.config/dotfiles-settings/colors/
+.config/dotfiles/colors/
 .config/quickshell/overview/common/Appearance.colors.qml
 
 # Runtime toggles & cache
-.config/dotfiles-settings/settings/waybar-disabled
+.config/dotfiles/settings/waybar-disabled
 .cache/
 
 # Generated Lua palette (matugen)

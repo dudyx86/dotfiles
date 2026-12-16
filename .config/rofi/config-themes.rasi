@@ -29,7 +29,7 @@ configuration {
 }
 
 /* ---- Load font ---- */
-@import "~/.config/dotfiles-settings/settings/rofi-font.rasi"
+@import "~/.config/rofi/rofi-font.rasi"
 
 /* ---- Load colors ---- */
 @theme "~/.config/rofi/colors.rasi"
@@ -38,10 +38,10 @@ configuration {
 @import "~/.cache/dotfiles/hyprland-dotfiles/current_wallpaper.rasi"
 
 /* ---- Load border width ---- */
-@import "~/.config/dotfiles-settings/settings/rofi-border.rasi"
+@import "~/.config/rofi/rofi-border.rasi"
 
 /* ---- Load border radius ---- */
-@import "~/.config/dotfiles-settings/settings/rofi-border-radius.rasi"
+@import "~/.config/rofi/rofi-border-radius.rasi"
 
 // Main //
 window {

@@ -3,7 +3,7 @@
 # Default variables
 CACHE_FOLDER="$HOME/.cache/dotfiles/hyprland-dotfiles"
 CACHE_FILE="$CACHE_FOLDER/current_wallpaper"
-DEFAULT_WALLPAPER="$HOME/.config/dotfiles-settings/wallpapers/default.jpg"
+DEFAULT_WALLPAPER="$HOME/.config/dotfiles/wallpapers/default.jpg"
 
 # Colors for UI
 RED='\033[0;31m'
@@ -27,7 +27,7 @@ if [ ! -f $CACHE_FILE ]; then
     info "Cache file created"
 fi
 
-~/.config/dotfiles-settings/scripts/dot-wallpaper "$(cat $CACHE_FILE)" &
+~/.config/dotfiles/scripts/wallpaper "$(cat $CACHE_FILE)" &
 
 # Start Quickshell
 killall qs
