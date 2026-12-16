@@ -24,8 +24,6 @@ ln -sf "$DOTFILES_DIR/.gtkrc-2.0" "$HOME/.gtkrc-2.0"
 
 ln -sf "$DOTFILES_DIR/.config/bashrc" "$HOME/.config/bashrc"
 ln -sf "$DOTFILES_DIR/.config/btop" "$HOME/.config/btop"
-ln -sf "$DOTFILES_DIR/.config/chromium-flags.conf" "$HOME/.config/chromium-flags.conf"
-ln -sf "$DOTFILES_DIR/.config/edge-flags.conf" "$HOME/.config/edge-flags.conf"
 ln -sf "$DOTFILES_DIR/.config/fastfetch" "$HOME/.config/fastfetch"
 ln -sf "$DOTFILES_DIR/.config/gtk-3.0" "$HOME/.config/gtk-3.0"
 ln -sf "$DOTFILES_DIR/.config/gtk-4.0" "$HOME/.config/gtk-4.0"
