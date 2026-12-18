@@ -533,7 +533,7 @@ PanelWindow {
                             id: waybarSwitch
                             property bool ready: false
                             Process {
-                                command: ["bash", "-c", "test -f ~/.config/dotfiles/settings/waybar-disabled && echo 0 || echo 1"]
+                                command: ["bash", "-c", "pgrep -x waybar >/dev/null && echo 1 || echo 0"]
                                 running: root.isOpen 
                                 stdout: StdioCollector {
                                     onStreamFinished: {
@@ -545,11 +545,7 @@ PanelWindow {
                             }
                             onClicked: {
                                 if (!ready) return;
-                                let fileCmd = checked 
-                                ? "rm -f ~/.config/dotfiles/settings/waybar-disabled"
-                                : "touch ~/.config/dotfiles/settings/waybar-disabled"       
-                                console.log("Waybar cmd: " + fileCmd)
-                                Quickshell.execDetached(["bash", "-c", fileCmd + ";" + Quickshell.env("HOME") + "/.config/waybar/launch.sh"])
+                                Quickshell.execDetached(["bash", Quickshell.env("HOME") + "/.config/waybar/toggle.sh"])
                             }
                         }
 
@@ -562,9 +558,9 @@ PanelWindow {
                                 padding: 8
                                 
                                 background: Rectangle { color: Theme.background; border.color: Theme.primary; border.width: 1; radius: 8 }
-                                AppMenuItem { text: "Edit Quicklinks"; onClicked: {
+                                AppMenuItem { text: "Edit Waybar Config"; onClicked: {
                                         root.isOpen = false
-                                        Quickshell.execDetached(["gnome-text-editor", Quickshell.env("HOME") + "/.config/dotfiles/settings/waybar-quicklinks.json"])
+                                        Quickshell.execDetached(["gnome-text-editor", Quickshell.env("HOME") + "/.config/waybar/config.jsonc"])
                                     }
                                 }
                                 AppMenuItem { text: "Reload Waybar"; onClicked: {

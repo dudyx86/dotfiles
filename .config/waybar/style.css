@@ -1,0 +1,251 @@
+/*
+ * Waybar style — white/black on translucent bar.
+ * These are the same colour names as before; swap values here (or import
+ * "colors.css") if you later want matugen wallpaper colours.
+ */
+@define-color backgroundlight #FFFFFF;
+@define-color backgrounddark #FFFFFF;
+@define-color workspacesbackground2 #CCCCCC;
+@define-color bordercolor #FFFFFF;
+@define-color textcolor1 #000000;
+@define-color textcolor2 #000000;
+@define-color textcolor3 #FFFFFF;
+@define-color textcolor #FFFFFF;
+@define-color iconcolor #FFFFFF;
+
+* {
+    font-family: "Fira Sans Semibold", "Font Awesome 7 Free", "Font Awesome 7 Brands", "Font Awesome 6 Free", "Font Awesome 6 Brands", FontAwesome, "Material Icons", Roboto, Helvetica, Arial, sans-serif;
+    border: none;
+    border-radius: 0px;
+}
+
+window#waybar {
+    background-color: rgba(0, 0, 0, 0.4);
+    border-bottom: 0px solid #ffffff;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+.modules-left {
+    padding-left: 10px;
+}
+
+/* ---------- Workspaces ---------- */
+#workspaces {
+    margin: 3px 7px 3px 3px;
+    border: 0px;
+    font-size: 14px;
+    color: @textcolor1;
+}
+
+#workspaces button {
+    border: 0px;
+    margin: 4px 5px 4px 0px;
+    padding: 0px 4px 0px 4px;
+    color: @textcolor3;
+    transition: all 0.5s ease-in-out;
+}
+
+#workspaces button.active {
+    color: @textcolor1;
+    background: @workspacesbackground2;
+}
+
+#workspaces button:hover {
+    color: @textcolor1;
+    background: @workspacesbackground2;
+    border-radius: 15px;
+}
+
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
+}
+
+/* ---------- Tooltips ---------- */
+tooltip {
+    border-radius: 16px;
+    background-color: @backgroundlight;
+    opacity: 0.9;
+    padding: 20px;
+    margin: 0px;
+}
+
+tooltip label {
+    color: @textcolor2;
+}
+
+/* ---------- Window title ---------- */
+#window {
+    margin: 0px 15px 0px 0px;
+    border-radius: 12px;
+    color: @textcolor;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+window#waybar.empty #window {
+    background-color: transparent;
+}
+
+/* ---------- Clock ---------- */
+#clock {
+    font-size: 15px;
+    color: @textcolor;
+    margin: 0px 15px 0px 0px;
+}
+
+/* ---------- Pulseaudio ---------- */
+#pulseaudio {
+    font-size: 14px;
+    color: @textcolor;
+    border-radius: 15px;
+    margin: 0px 15px 0px 0px;
+}
+
+#pulseaudio.muted {
+    color: @textcolor;
+}
+
+/* ---------- Bluetooth ---------- */
+#bluetooth,
+#bluetooth.on,
+#bluetooth.connected {
+    font-size: 14px;
+    color: @textcolor;
+    border-radius: 15px;
+    margin: 10px 15px 10px 0px;
+}
+
+#bluetooth.off {
+    background-color: transparent;
+    padding: 0px;
+    margin: 0px;
+}
+
+/* ---------- Battery ---------- */
+#battery {
+    font-size: 14px;
+    color: @textcolor;
+    border-radius: 15px;
+    margin: 10px 15px 10px 0px;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @textcolor;
+}
+
+@keyframes blink {
+    to {
+        background-color: @backgroundlight;
+        color: @textcolor2;
+    }
+}
+
+#battery.critical:not(.charging) {
+    color: #f53c3c;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* ---------- Power profiles ---------- */
+#power-profiles-daemon {
+    margin: 0px 13px 0px 0px;
+    padding: 0px;
+    font-size: 14px;
+    color: @iconcolor;
+}
+
+/* ---------- Hardware drawer ---------- */
+#custom-system {
+    margin-right: 15px;
+    font-size: 14px;
+    font-weight: bold;
+    color: @iconcolor;
+}
+
+#disk,
+#memory,
+#cpu,
+#language {
+    margin: 0px;
+    padding: 0px;
+    font-size: 14px;
+    color: @iconcolor;
+}
+
+#language {
+    margin-right: 10px;
+}
+
+/* ---------- Tools drawer ---------- */
+#custom-tools {
+    margin-right: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    color: @iconcolor;
+}
+
+#custom-cliphist {
+    margin-right: 16px;
+    font-size: 14px;
+    font-weight: bold;
+    color: @iconcolor;
+}
+
+#custom-hypridle {
+    margin-right: 16px;
+    font-size: 14px;
+    font-weight: bold;
+    color: @iconcolor;
+}
+
+#custom-hypridle.active {
+    color: @iconcolor;
+}
+
+#custom-hypridle.notactive {
+    color: #dc2f2f;
+}
+
+#custom-hyprshade {
+    margin-right: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    color: @iconcolor;
+}
+
+/* ---------- Power menu ---------- */
+#custom-exit {
+    margin: 0px 20px 0px 0px;
+    padding: 0px;
+    font-size: 16px;
+    color: @iconcolor;
+}
+
+/* ---------- Tray ---------- */
+#tray {
+    margin: 0px 10px 0px 0px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #eb4d4b;
+}
+
+/* ---------- Notifications ---------- */
+#custom-notification {
+    margin: 0px 13px 0px 0px;
+    padding: 0px;
+    font-size: 20px;
+    font-family: "Material Icons";
+    color: @iconcolor;
+    opacity: 0.8;
+}

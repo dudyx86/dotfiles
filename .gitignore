@@ -13,7 +13,6 @@
 .config/quickshell/overview/common/Appearance.colors.qml
 
 # Runtime toggles & cache
-.config/dotfiles/settings/waybar-disabled
 .cache/
 
 # Generated Lua palette (matugen)

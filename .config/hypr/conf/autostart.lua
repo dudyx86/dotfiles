@@ -20,6 +20,9 @@ hl.on("hyprland.start", function()
     -- Autostart script
     hl.exec_cmd("~/.config/dotfiles/scripts/autostart")
 
+    -- Start waybar
+    hl.exec_cmd("~/.config/waybar/launch.sh")
+
     -- Load GTK settings
     hl.exec_cmd("~/.config/hypr/scripts/gtk.sh")
 

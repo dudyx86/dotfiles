@@ -1,0 +1,257 @@
+// Waybar — single flat config; look & colours live in style.css.
+// Reload with SUPER+SHIFT+B, toggle with SUPER+CTRL+B.
+{
+  "layer": "bottom",
+  "margin-bottom": 0,
+  "margin-left": 0,
+  "margin-right": 0,
+  "spacing": 0,
+
+  "modules-left": ["clock", "hyprland/workspaces", "custom/empty"],
+  "modules-center": ["hyprland/window", "custom/empty"],
+  "modules-right": [
+    "pulseaudio",
+    "bluetooth",
+    "battery",
+    "power-profiles-daemon",
+    "group/hardware",
+    "group/tools",
+    "custom/exit",
+    "tray",
+    "custom/notification"
+  ],
+
+  // -----------------------------------------------------
+  // Left: clock + workspaces
+  // -----------------------------------------------------
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip": false,
+    "on-click": "qs ipc call calendar toggle"
+  },
+
+  "hyprland/workspaces": {
+    "format": "{}",
+    "active-only": false,
+    "all-outputs": true,
+    "persistent-workspaces": { "*": 5 },
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'r-1' })\"",
+    "on-scroll-down": "hyprctl dispatch \"hl.dsp.focus({ workspace = 'r+1' })\""
+  },
+
+  // -----------------------------------------------------
+  // Centre: active window title
+  // -----------------------------------------------------
+  "hyprland/window": {
+    "max-length": 60,
+    "separate-outputs": true,
+    "rewrite": {
+      "(.*) - Brave": "$1",
+      "(.*) - Chromium": "$1",
+      "(.*) - Brave Search": "$1",
+      "(.*) - Outlook": "$1",
+      "(.*) Microsoft Teams": "$1"
+    }
+  },
+
+  "custom/empty": { "format": "" },
+
+  // -----------------------------------------------------
+  // Right: audio, bluetooth, battery, power
+  // -----------------------------------------------------
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-bluetooth": "{volume}% {icon} {format_source}",
+    "format-bluetooth-muted": " {icon} {format_source}",
+    "format-muted": " {format_source}",
+    "format-source": "{volume}% ",
+    "format-source-muted": "",
+    "format-icons": {
+      "headphone": " ",
+      "hands-free": " ",
+      "headset": " ",
+      "phone": " ",
+      "portable": " ",
+      "car": " ",
+      "default": [" ", " ", " "]
+    },
+    "on-click": "pavucontrol"
+  },
+
+  "bluetooth": {
+    "format": " {status}",
+    "format-disabled": "",
+    "format-off": "",
+    "format-no-controller": "",
+    "interval": 30,
+    "on-click": "sleep 0.1 && ~/.config/dotfiles/settings/bluetooth.sh",
+    "tooltip-format-connected": "Connected devices: {num_connections} connected\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t| Battery life: {device_battery_percentage}%"
+  },
+
+  "battery": {
+    "interval": 1,
+    "states": { "warning": 30, "critical": 15 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "  {capacity}%",
+    "format-plugged": "  {capacity}%",
+    "format-alt": "{icon}  {time}",
+    "format-icons": [" ", " ", " ", " ", " "]
+  },
+
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip": true,
+    "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+    "format-icons": {
+      "default": "",
+      "performance": "",
+      "balanced": "",
+      "power-saver": ""
+    },
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+
+  // -----------------------------------------------------
+  // Right: hardware drawer (system, disk, cpu, memory, language)
+  // -----------------------------------------------------
+  "group/hardware": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 300,
+      "children-class": "not-memory",
+      "transition-left-to-right": false
+    },
+    "modules": ["custom/system", "disk", "cpu", "memory", "hyprland/language"]
+  },
+
+  "custom/system": {
+    "format": "",
+    "tooltip": false,
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+
+  "cpu": {
+    "format": "/ C {usage}% ",
+    "on-click": "~/.config/dotfiles/settings/system-monitor.sh",
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+
+  "memory": {
+    "format": "/ M {}% ",
+    "on-click": "~/.config/dotfiles/settings/system-monitor.sh",
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+
+  "disk": {
+    "interval": 30,
+    "format": "D {percentage_used}% ",
+    "path": "/",
+    "on-click": "~/.config/dotfiles/settings/system-monitor.sh",
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+
+  "hyprland/language": {
+    "format": "/ K {short}",
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+
+  // -----------------------------------------------------
+  // Right: tools drawer (tools, cliphist, idle inhibitor, hyprsunset, power profile)
+  // -----------------------------------------------------
+  "group/tools": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 300,
+      "children-class": "not-memory",
+      "transition-left-to-right": false
+    },
+    "modules": [
+      "custom/tools",
+      "custom/cliphist",
+      "custom/hypridle",
+      "custom/hyprshade",
+      "power-profiles-daemon"
+    ]
+  },
+
+  "custom/tools": {
+    "format": "",
+    "tooltip-format": "Tools",
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+
+  "custom/cliphist": {
+    "format": "",
+    "on-click": "sleep 0.1 && ~/.config/rofi/scripts/cliphist",
+    "on-click-right": "sleep 0.1 && ~/.config/rofi/scripts/cliphist d",
+    "on-click-middle": "sleep 0.1 && ~/.config/rofi/scripts/cliphist w",
+    "tooltip-format": "Left: Open clipboard Manager\nRight: Delete an entry\nMiddle: Clear list",
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+
+  "custom/hypridle": {
+    "format": "",
+    "return-type": "json",
+    "escape": true,
+    "exec-on-event": true,
+    "interval": 60,
+    "exec": "~/.config/hypr/scripts/hypridle.sh status",
+    "on-click": "~/.config/hypr/scripts/hypridle.sh toggle",
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+
+  "custom/hyprshade": {
+    "format": "",
+    "tooltip-format": "Toggle Screen Shader",
+    "on-click": "sleep 0.5; ~/.config/dotfiles/scripts/toggle-hyprsunset",
+    "on-scroll-up": "true",
+    "on-scroll-down": "true"
+  },
+
+  // -----------------------------------------------------
+  // Right: power menu, tray, notifications
+  // -----------------------------------------------------
+  "custom/exit": {
+    "format": "",
+    "tooltip-format": "Open Power Menu",
+    "on-click": "qs ipc call power toggle"
+  },
+
+  "tray": {
+    "icon-size": 21,
+    "spacing": 10
+  },
+
+  "custom/notification": {
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "notifications_active",
+      "none": "notifications",
+      "dnd-notification": "notifications_active",
+      "dnd-none": "notifications_paused",
+      "inhibited-notification": "notification_important",
+      "inhibited-none": "notification_important",
+      "dnd-inhibited-notification": "notifications_off",
+      "dnd-inhibited-none": "notifications_off"
+    },
+    "return-type": "json",
+    "exec-if": "which swaync-client",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true,
+    "tooltip-format": "Left: Notifications\nRight: Do not disturb"
+  }
+}
