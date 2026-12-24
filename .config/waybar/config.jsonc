@@ -25,7 +25,7 @@
   // Left: clock + workspaces
   // -----------------------------------------------------
   "clock": {
-    "format": "{:%H:%M}",
+    "format": "{:%a %d  %H:%M}",
     "tooltip": false,
     "on-click": "qs ipc call calendar toggle"
   },
